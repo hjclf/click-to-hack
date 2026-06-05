@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Panel</h1>
+        <form>
+            <label for="link">लिंक जनरेट करें</label>
+            <input type="text" id="link" name="link">
+            <button type="button" onclick="generateLink()">जनरेट</button>
+        </form>
+        <form>
+            <label for="device_id">डिवाइस लॉक करें</label>
+            <input type="text" id="device_id" name="device_id">
+            <button type="button" onclick="lockDevice()">लॉक</button>
+        </form>
+        <form>
+            <label for="device_id">डिवाइस अनलॉक करें</label>
+            <input type="text" id="device_id" name="device_id">
+            <button type="button" onclick="unlockDevice()">अनलॉक</button>
+        </form>
+        <form>
+            <label for="device_id">डिवाइस स्टेटस चेक करें</label>
+            <input type="text" id="device_id" name="device_id">
+            <button type="button" onclick="checkStatus()">चेक</button>
+        </form>
+    </div>
+
+    <script>
+        function generateLink() {
+            // लिंक जनरेट करने का कोड
+            var link = "https://example.com/link";
+            document.getElementById("link").value = link;
+        }
+
+        function lockDevice() {
+            // डिवाइस लॉक करने का कोड
+            var device_id = document.getElementById("device_id").value;
+            var url = "https://example.com/lock/" + device_id;
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", url, true);
+            xhr.onload = function() {
+                if (xhr.status == 200) {
+                    alert("डिवाइस लॉक हो गया");
+                } else {
+                    alert("डिवाइस लॉक नहीं हो पाया");
+                }
+            };
+            xhr.send();
+        }
+
+        function unlockDevice() {
+            // डिवाइस अनलॉक करने का कोड
+            var device_id = document.getElementById("device_id").value;
+            var url = "https://example.com/unlock/" + device_id;
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", url, true);
+            xhr.onload = function() {
+                if (xhr.status == 200) {
+                    alert("डिवाइस अनलॉक हो गया");
+                } else {
+                    alert("डिवाइस अनलॉक नहीं हो पाया");
+                }
+            };
+            xhr.send();
+        }
+
+        function checkStatus() {
+            // डिवाइस स्टेटस चेक करने का कोड
+            var device_id = document.getElementById("device_id").value;
+            var url = "https://example.com/status/" + device_id;
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", url, true);
+            xhr.onload = function() {
+                if (xhr.status == 200) {
+                    var status = xhr.responseText;
+                    alert("डिवाइस स्टेटस: " + status);
+                } else {
+                    alert("डिवाइस स्टेटस नहीं मिल पाया");
+                }
+            };
+            xhr.send();
+        }
+    </script>
+</body>
+</html>
